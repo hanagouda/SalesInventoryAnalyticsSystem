@@ -1,0 +1,42 @@
+﻿@model SalesInventory.Core.DTOs.ProductDto
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" method="post" class="row g-3">
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="SKU" class="form-label"></label>
+        <input asp-for="SKU" class="form-control" />
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="UnitPrice" class="form-label"></label>
+        <input asp-for="UnitPrice" class="form-control" />
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="QuantityInStock" class="form-label"></label>
+        <input asp-for="QuantityInStock" class="form-control" />
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="SupplierId" class="form-label">Supplier</label>
+        <select asp-for="SupplierId" asp-items="ViewBag.Suppliers" class="form-select"></select>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-pastel-success" type="submit">Save</button>
+        <a asp-action="Index" class="btn btn-pastel-secondary">Cancel</a>
+    </div>
+</form>

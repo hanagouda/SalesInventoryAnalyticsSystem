@@ -1,0 +1,114 @@
+﻿@model SalesInventory.Core.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-container mt-4">
+
+    <h2 class="mb-4">Dashboard</h2>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="dashboard-card card-revenue shadow-sm">
+                <h6>Total Revenue</h6>
+                <h3>$@Model.TotalRevenue.ToString("N2")</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="dashboard-card card-sales shadow-sm">
+                <h6>Total Sales</h6>
+                <h3>@Model.TotalSales</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="dashboard-card card-products shadow-sm">
+                <h6>Total Products</h6>
+                <h3>@Model.TotalProducts</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="dashboard-card card-warning shadow-sm">
+                <h6>Low Stock Items</h6>
+                <h3>@Model.LowStockProducts</h3>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <!-- CHARTS -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3">Monthly Revenue</h5>
+                <canvas id="monthlySalesChart"
+                        data-labels='@Html.Raw(Json.Serialize(
+                            Model.MonthlySales.Select(m => $"{m.Month}/{m.Year}")
+                        ))'
+                        data-values='@Html.Raw(Json.Serialize(Model.MonthlySales.Select(m => m.Revenue)))'>
+                </canvas>
+
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3">Top Selling Products</h5>
+                <ul class="list-group small">
+                    @foreach (var item in Model.TopSellingProducts)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@item.ProductName</span>
+                            <strong>@item.QuantitySold sold</strong>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <!-- PRODUCT ALERTS -->
+    <div class="card shadow-sm p-3">
+        <h5 class="mb-3">Product Alerts</h5>
+
+        @if (!Model.ProductAlerts.Any())
+        {
+            <p class="text-muted">All products are sufficiently stocked.</p>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Stock</th>
+                        <th>Reorder Level</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var alert in Model.ProductAlerts)
+                    {
+                        <tr>
+                            <td>@alert.ProductName</td>
+                            <td>@alert.CurrentStock</td>
+                            <td>@alert.ReorderLevel</td>
+                            <td>
+                                <span class="badge @(alert.AlertType == "Out of Stock" ? "bg-danger" : "bg-warning")">
+                                    @alert.AlertType
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+</div>

@@ -1,0 +1,59 @@
+﻿@model IEnumerable<SalesInventory.Core.DTOs.SaleDto>
+
+@{
+    ViewData["Title"] = "Sales";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Sales</h2>
+        <a asp-action="Create" class="btn btn-pastel-create">
+            + Add Sale
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <table class="table custom-table table-striped shadow-sm">
+        <thead>
+            <tr>
+                <th>Sale Date</th>
+                <th>Customer</th>
+                <th>Total Amount</th>
+                <th style="width:200px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SaleDate.ToShortDateString()</td>
+                    <td>@item.CustomerName</td>
+                    <td>@item.TotalAmount</td>
+
+                    <td class="action-buttons">
+                        <a asp-action="Details" asp-route-id="@item.SaleId" class="btn btn-pastel-info btn-sm">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@item.SaleId" class="btn btn-sm btn-pastel-edit">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete" asp-route-id="@item.SaleId" class="btn btn-sm btn-pastel-delete">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

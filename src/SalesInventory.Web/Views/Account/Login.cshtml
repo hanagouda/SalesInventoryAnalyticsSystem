@@ -1,0 +1,49 @@
+﻿@model SalesInventory.Core.DTOs.LoginDto
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="delete-modal-container">
+
+    <div class="delete-modal-card shadow-sm">
+
+        <h2 class="text-center mb-4">Welcome Back</h2>
+
+        <form asp-action="Login" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" type="password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label class="form-check-label" asp-for="RememberMe">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-pastel-primary w-100">
+                Login
+            </button>
+
+            <div class="text-center mt-3">
+                <a asp-action="Register" class="text-decoration-none">
+                    Don’t have an account? <strong>Register</strong>
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

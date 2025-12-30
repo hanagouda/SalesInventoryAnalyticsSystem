@@ -1,0 +1,59 @@
+﻿@model SalesInventory.Core.DTOs.SaleDto
+@{
+    ViewData["Title"] = "Sale Details";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Sale Details</h2>
+        <a asp-action="Index" class="btn btn-pastel-secondary">Back to Sales</a>
+    </div>
+
+    <div class="card detail-card shadow-sm mb-4">
+        <div class="card-body">
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <strong>Sale Date:</strong> @Model.SaleDate.ToShortDateString()
+                </div>
+                <div class="col-md-4">
+                    <strong>Customer:</strong> @Model.CustomerName
+                </div>
+                <div class="col-md-4">
+                    <strong>Payment Method:</strong> @Model.PaymentMethod
+                </div>
+            </div>
+
+            <div class="soft-total p-3 rounded mb-3">
+                <strong>Total Amount:</strong> @Model.TotalAmount.ToString("C")
+            </div>
+
+        </div>
+    </div>
+
+    <h4 class="mb-3">Sale Items</h4>
+
+    <table class="table custom-table table-striped shadow-sm">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th style="width: 120px;">Quantity</th>
+                <th style="width: 120px;">Unit Price</th>
+                <th style="width: 120px;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.SaleDetails.Where(x => x.Quantity > 0))
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("C")</td>
+                    <td>@item.TotalPrice.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

@@ -1,0 +1,54 @@
+﻿@model SalesInventory.Core.DTOs.RegisterDto
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="delete-modal-container">
+
+    <div class="delete-modal-card shadow-sm">
+
+        <h2 class="text-center mb-4">Create Account</h2>
+
+        <form asp-action="Register" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" type="password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Confirm Password</label>
+                <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-pastel-success w-100">
+                Register
+            </button>
+
+            <div class="text-center mt-3">
+                <a asp-action="Login" class="text-decoration-none">
+                    Already have an account? <strong>Login</strong>
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

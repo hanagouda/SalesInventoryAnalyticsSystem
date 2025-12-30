@@ -1,0 +1,76 @@
+﻿@model SalesInventory.Core.DTOs.SaleDto
+
+@{
+    ViewData["Title"] = "Add Sale";
+}
+
+<h2>Add Sale</h2>
+
+<form asp-action="Create" method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label asp-for="CustomerId" class="form-label">Customer</label>
+        <select asp-for="CustomerId" asp-items="ViewBag.Customers" class="form-select"></select>
+        <span asp-validation-for="CustomerId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="PaymentMethod" class="form-label">Payment Method</label>
+        <select asp-for="PaymentMethod" class="form-select">
+            <option value="Credit Card">Credit Card</option>
+            <option value="Cash">Cash</option>
+        </select>
+        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12">
+            <label class="form-label">Products</label>
+        </div>
+        @foreach (var product in ViewBag.Products)
+        {
+            <div class="col-md-4">
+                <div class="card product-card shadow-sm p-3">
+
+                    <h6 class="mb-1">@product.Name</h6>
+                    <small class="text-muted">Unit Price: @product.UnitPrice</small>
+
+                    <input type="hidden" name="SaleDetails.Index" value="@product.ProductId" />
+
+                    <input type="hidden"
+                           name="SaleDetails[@product.ProductId].ProductId"
+                           value="@product.ProductId" />
+
+                    <input type="hidden"
+                           name="SaleDetails[@product.ProductId].UnitPrice"
+                           value="@product.UnitPrice" />
+
+                    <div class="mt-3">
+                        <input type="number"
+                               class="form-control quantity-input"
+                               placeholder="Quantity"
+                               name="SaleDetails[@product.ProductId].Quantity"
+                               min="0"
+                               value="0" />
+                    </div>
+
+                    <div class="mt-2">
+                        <span class="fw-bold">Total: </span>
+                        <span class="item-total">0</span>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+
+    <hr class="my-4" />
+
+    <h5 class="text-end">Grand Total: <span id="grandTotal">0</span></h5>
+
+    <div class="col-12">
+        <button class="btn btn-pastel-success" type="submit">Save</button>
+        <a asp-action="Index" class="btn btn-pastel-secondary">Cancel</a>
+    </div>
+
+</form>
